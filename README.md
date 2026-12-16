@@ -1,6 +1,6 @@
 # Show Desktop Bar for KDE Plasma 6
 
-A thin, Windows-style "show desktop" strip for the end of a Plasma panel. Click it to toggle Show Desktop (click again to bring the windows back); it highlights on hover.
+A thin strip at the end of a Plasma panel. Click it to toggle Show Desktop, and click again to bring the windows back. It highlights on hover. Similar in spirit to the sliver at the end of the Windows taskbar, but without peek.
 
 **Status:** working. Click toggles Show Desktop (verified with injected pointer clicks).
 
