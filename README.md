@@ -2,7 +2,7 @@
 
 A thin, Windows-style "show desktop" strip for the end of a Plasma panel. Click it to toggle Show Desktop (click again to bring the windows back); it highlights on hover.
 
-**Status:** working. Click toggles Show Desktop (verified with injected pointer clicks); see [PLAN.md](PLAN.md) for scope.
+**Status:** working. Click toggles Show Desktop (verified with injected pointer clicks).
 
 ## Install
 ```bash
@@ -20,6 +20,12 @@ The bar is 5 px along the panel (axis chosen from `Plasmoid.formFactor`) and fil
 busctl --user get-property org.kde.KWin /KWin org.kde.KWin showingDesktop
 ```
 
+## Design
+- Click toggles Show Desktop (reversible), not "minimize all". Hover shows a highlight only; there is no peek at the desktop.
+- 5 px along the panel, full panel thickness across, a faint resting fill and a 1 px separator on the side facing the previous widget.
+- The widget shows its full representation inline. A compact representation did not render in the panel.
+- Not in scope: peek on hover, a minimize-all variant, multi-monitor panels, publishing to the KDE Store.
+- Risk: a Plasma update could break a custom widget; it is one small QML file so repairs are cheap. Horizontal panels are untested (the axis logic covers both).
 
 ## Why
 Plasma's built-in *Show Desktop* and *Minimize All Windows* widgets are compiled into Plasma and always as thick as the panel, so they cannot be a thin bar. This is a small custom widget instead.

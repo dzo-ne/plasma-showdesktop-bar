@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Project
-**Show Desktop Bar** (`org.dzo.showdesktopbar`) is a KDE Plasma 6 panel widget (QML, Qt 6 / Plasma 6 API) that shows as a thin strip; clicking it toggles Show Desktop. See `PLAN.md` for scope and steps.
+**Show Desktop Bar** (`org.dzo.showdesktopbar`) is a KDE Plasma 6 panel widget (QML, Qt 6 / Plasma 6 API) that shows as a thin strip; clicking it toggles Show Desktop. See `README.md` for design and scope.
 
 ## Layout
 - `metadata.json`: KPackage/KPlugin metadata (Id `org.dzo.showdesktopbar`, Plasma API 6.0).
