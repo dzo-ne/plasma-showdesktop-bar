@@ -1,0 +1,33 @@
+# Show Desktop Bar for KDE Plasma 6
+
+A thin, Windows-style "show desktop" strip for the end of a Plasma panel. Click it to toggle Show Desktop (click again to bring the windows back); it highlights on hover.
+
+**Status:** working. Click toggles Show Desktop (verified with injected pointer clicks); see [PLAN.md](PLAN.md) for scope.
+
+## Install
+```bash
+./install.sh                 # install or upgrade for the current user (~/.local/share/plasma/plasmoids)
+./install.sh --add-to-panel  # append the bar to the first panel (no-op if already there)
+./install.sh --uninstall     # remove the package (remove the widget from the panel first)
+```
+No `sudo` needed. Plasma caches the widget's QML: after editing `main.qml`, restart plasmashell
+(`kquitapp6 plasmashell && kstart plasmashell`) to see the change, removing and re-adding the widget is not enough.
+
+## How it works
+The bar is 5 px along the panel (axis chosen from `Plasmoid.formFactor`) and fills the panel across. A click runs KWin's
+"Show Desktop" global shortcut over D-Bus, so a second click restores the windows. Check the state with:
+```bash
+busctl --user get-property org.kde.KWin /KWin org.kde.KWin showingDesktop
+```
+
+
+## Why
+Plasma's built-in *Show Desktop* and *Minimize All Windows* widgets are compiled into Plasma and always as thick as the panel, so they cannot be a thin bar. This is a small custom widget instead.
+
+## Known limitation
+On the author's setup pointer input did not reach the bottom ~12 px of the screen along the panel, so a bar placed at the very end of the panel only responded on its top rows. Put a spacer after the bar if that happens to you.
+
+## Target
+Plasma 6.8 on Fedora KDE 45 (Wayland). Panel on the left edge, 46 px thick; the bar sits after the clock at the panel's end.
+
+License: GPL-3.0-or-later.

@@ -1,0 +1,15 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "DZO" }],
+        "Category": "Windows and Tasks",
+        "Description": "Thin strip at the end of the panel that toggles Show Desktop",
+        "Icon": "user-desktop",
+        "Id": "org.dzo.showdesktopbar",
+        "License": "GPL-3.0-or-later",
+        "Name": "Show Desktop Bar",
+        "Version": "0.1"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-FormFactors": ["horizontal", "vertical"]
+}
