@@ -31,6 +31,9 @@ PlasmoidItem {
         onNewData: (source, data) => disconnectSource(source)
     }
 
+    // Triggered by the widget's own keyboard shortcut ("Activate widget")
+    Plasmoid.onActivated: toggle()
+
     function toggle() {
         executor.connectSource("busctl --user call org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component invokeShortcut s 'Show Desktop'")
     }
