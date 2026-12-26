@@ -20,7 +20,7 @@ Right-click the bar and open its settings to choose the **Click action**. The wi
   the next click restores the windows the bar minimized. Windows opened in between are minimized and restored with the others.
 
 ## How it works
-The bar is 5 px along the panel (axis chosen from `Plasmoid.formFactor`) and fills the panel across. By default a click runs KWin's
+The bar is 5 px along the panel (axis chosen from `Plasmoid.formFactor`) and fills the panel across, inside Plasma's default widget margin. By default a click runs KWin's
 "Show Desktop" global shortcut over D-Bus, so a second click restores the windows. Check the state with:
 ```bash
 busctl --user get-property org.kde.KWin /KWin org.kde.KWin showingDesktop
@@ -30,7 +30,7 @@ which is disabled by default. The bar forgets which windows it minimized when pl
 
 ## Design
 - Click toggles Show Desktop by default; minimizing all windows is a setting. Hover shows a highlight only; there is no peek at the desktop.
-- 5 px along the panel, full panel thickness across, a faint resting fill and a 1 px separator on the side facing the previous widget.
+- 5 px along the panel, full panel thickness across (minus Plasma's default margin), a faint resting fill and a 1 px separator on the side facing the previous widget.
 - The widget shows its full representation inline. A compact representation did not render in the panel.
 - Not in scope: peek on hover, multi-monitor panels, publishing to the KDE Store.
 - Risk: a Plasma update could break a custom widget; it is one small QML file so repairs are cheap. Horizontal panels are untested (the axis logic covers both).
