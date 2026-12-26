@@ -21,7 +21,7 @@ PlasmoidItem {
     Layout.fillHeight: !vertical
 
     preferredRepresentation: fullRepresentation
-    toolTipMainText: "Show Desktop"
+    toolTipMainText: Plasmoid.configuration.minimizeAll ? "Minimize All Windows" : "Show Desktop"
     toolTipSubText: ""
 
     Plasma5Support.DataSource {
@@ -34,7 +34,19 @@ PlasmoidItem {
     // Triggered by the widget's own keyboard shortcut ("Activate widget")
     Plasmoid.onActivated: toggle()
 
+    // Loaded only when chosen, so Show Desktop mode does not track windows
+    Loader {
+        id: minimizeAll
+        active: Plasmoid.configuration.minimizeAll
+        source: "MinimizeAll.qml"
+    }
+
     function toggle() {
+        if (minimizeAll.item) {
+            minimizeAll.item.toggle()
+            return
+        }
+        // Also the fallback if MinimizeAll.qml fails to load, so a click always does something
         executor.connectSource("busctl --user call org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component invokeShortcut s 'Show Desktop'")
     }
 

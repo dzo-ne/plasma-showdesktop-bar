@@ -1,6 +1,6 @@
 # Show Desktop Bar for KDE Plasma 6
 
-A thin strip at the end of a Plasma panel. Click it to toggle Show Desktop, and click again to bring the windows back. It highlights on hover. Similar in spirit to the sliver at the end of the Windows taskbar, but without peek.
+A thin strip at the end of a Plasma panel. Click it to toggle Show Desktop, and click again to bring the windows back. It can minimize all windows instead (see [Settings](#settings)). It highlights on hover. Similar in spirit to the sliver at the end of the Windows taskbar, but without peek.
 
 **Status:** working. Click toggles Show Desktop (verified with injected pointer clicks).
 
@@ -13,18 +13,26 @@ A thin strip at the end of a Plasma panel. Click it to toggle Show Desktop, and 
 No `sudo` needed. Plasma caches the widget's QML: after editing `main.qml`, restart plasmashell
 (`kquitapp6 plasmashell && kstart plasmashell`) to see the change, removing and re-adding the widget is not enough.
 
+## Settings
+Right-click the bar and open its settings to choose the **Click action**. The widget's keyboard shortcut does the same as a click.
+- **Show Desktop** (default): hides the windows temporarily.
+- **Minimize all windows**: minimizes the windows on the current virtual desktop and activity, on all screens. With nothing left open,
+  the next click restores the windows the bar minimized. Windows opened in between are minimized and restored with the others.
+
 ## How it works
-The bar is 5 px along the panel (axis chosen from `Plasmoid.formFactor`) and fills the panel across. A click runs KWin's
+The bar is 5 px along the panel (axis chosen from `Plasmoid.formFactor`) and fills the panel across. By default a click runs KWin's
 "Show Desktop" global shortcut over D-Bus, so a second click restores the windows. Check the state with:
 ```bash
 busctl --user get-property org.kde.KWin /KWin org.kde.KWin showingDesktop
 ```
+*Minimize all windows* uses Plasma's task manager module (`org.kde.taskmanager`), so it does not need KWin's *MinimizeAll* script,
+which is disabled by default. The bar forgets which windows it minimized when plasmashell restarts; they stay in the taskbar.
 
 ## Design
-- Click toggles Show Desktop (reversible), not "minimize all". Hover shows a highlight only; there is no peek at the desktop.
+- Click toggles Show Desktop by default; minimizing all windows is a setting. Hover shows a highlight only; there is no peek at the desktop.
 - 5 px along the panel, full panel thickness across, a faint resting fill and a 1 px separator on the side facing the previous widget.
 - The widget shows its full representation inline. A compact representation did not render in the panel.
-- Not in scope: peek on hover, a minimize-all variant, multi-monitor panels, publishing to the KDE Store.
+- Not in scope: peek on hover, multi-monitor panels, publishing to the KDE Store.
 - Risk: a Plasma update could break a custom widget; it is one small QML file so repairs are cheap. Horizontal panels are untested (the axis logic covers both).
 
 ## Why

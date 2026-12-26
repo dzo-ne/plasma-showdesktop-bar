@@ -2,7 +2,7 @@
     "KPlugin": {
         "Authors": [{ "Name": "DZO" }],
         "Category": "Windows and Tasks",
-        "Description": "Thin strip at the end of the panel that toggles Show Desktop",
+        "Description": "Thin strip at the end of the panel that toggles Show Desktop or minimizes all windows",
         "Icon": "user-desktop",
         "Id": "org.dzo.showdesktopbar",
         "License": "GPL-3.0-or-later",
